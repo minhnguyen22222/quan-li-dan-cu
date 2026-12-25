@@ -1,0 +1,6 @@
+{
+  "name": "Xóm Số - Quản lý dân cư",
+  "description": "Ứng dụng quản lý dân cư, hộ gia đình, biến động cư trú, thu chi và thông báo trong xóm thôn theo chuẩn Material 3.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
