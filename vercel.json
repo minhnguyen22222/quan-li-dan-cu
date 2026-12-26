@@ -1,4 +1,6 @@
 {
+  "buildCommand": "npm run build:leader",
+  "outputDirectory": "dist/leader",
   "rewrites": [
     {
       "source": "/(.*)",

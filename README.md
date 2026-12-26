@@ -19,16 +19,13 @@ npm install
 npm run dev
 ```
 
-## Build
+## Build bản Leader
 
 ```powershell
 npm run build
 ```
 
-Thư mục triển khai là `dist/`, gồm:
-
-- `dist/public/`: ứng dụng người xem
-- `dist/leader/`: ứng dụng Trưởng xóm
+Thư mục triển khai là `dist/leader/`.
 
 ## Triển khai hai địa chỉ riêng trên Vercel
 
