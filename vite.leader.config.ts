@@ -8,6 +8,11 @@ export default defineConfig({
   publicDir: path.resolve('public'),
   base: '/',
   plugins: [react(), tailwindcss()],
+  resolve: {
+    alias: {
+      '/src/leader.tsx': path.resolve('src/leader.tsx')
+    }
+  },
   build: {
     outDir: path.resolve('dist/leader'),
     emptyOutDir: true,
