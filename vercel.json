@@ -1,0 +1,10 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/", "destination": "/public/" },
+    { "source": "/leader", "destination": "/leader/" },
+    { "source": "/leader/(.*)", "destination": "/leader/" },
+    { "source": "/public/(.*)", "destination": "/public/" }
+  ]
+}

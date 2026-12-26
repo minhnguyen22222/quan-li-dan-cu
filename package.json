@@ -4,8 +4,12 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "vite build",
+    "dev": "npm run dev:public",
+    "dev:public": "vite --config vite.public.config.ts --port=3000 --host=0.0.0.0",
+    "dev:leader": "vite --config vite.leader.config.ts --port=3001 --host=0.0.0.0",
+    "build": "npm run build:public && npm run build:leader",
+    "build:public": "vite build --config vite.public.config.ts",
+    "build:leader": "vite build --config vite.leader.config.ts",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"

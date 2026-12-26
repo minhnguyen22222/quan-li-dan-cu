@@ -549,7 +549,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
                   className="w-full py-2 px-4 text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 text-xs font-semibold rounded-xl transition-colors flex items-center justify-center gap-2"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
-                  Đặt lại toàn bộ số liệu về ban đầu
+                  Xóa toàn bộ dữ liệu
                 </button>
               </>
             )}

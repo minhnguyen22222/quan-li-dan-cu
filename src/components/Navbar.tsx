@@ -94,13 +94,13 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Action buttons & Real Role Status */}
           <div className="flex items-center gap-1 sm:gap-2 shrink-0">
-            {/* Quick reset to original initial data (ADMIN only) */}
+            {/* Clear all application data (ADMIN only) */}
             {userRole === 'ADMIN' && (
               <button
                 onClick={onResetData}
-                aria-label="Đặt lại toàn bộ số liệu về ban đầu"
+                aria-label="Xóa toàn bộ dữ liệu"
                 className="p-1.5 sm:p-2 text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg transition-colors"
-                title="Đặt lại toàn bộ số liệu về ban đầu"
+                title="Xóa toàn bộ dữ liệu"
               >
                 <RotateCcw className="w-4 h-4" />
               </button>

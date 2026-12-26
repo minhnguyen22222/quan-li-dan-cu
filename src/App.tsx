@@ -44,10 +44,31 @@ import { AnnouncementsScreen } from './screens/AnnouncementsScreen.tsx';
 import { ReportsScreen } from './screens/ReportsScreen.tsx';
 import { SettingsScreen } from './screens/SettingsScreen.tsx';
 
-const isLeaderRoute = window.location.pathname.replace(/\/+$/, '') === '/leader';
-const roleStorageKey = isLeaderRoute ? 'xomso_leader_role' : 'xomso_citizen_role';
+interface AppProps {
+  mode?: 'public' | 'leader';
+}
 
-export default function App() {
+const EMPTY_DATA_MIGRATION_KEY = 'xomso_empty_data_migration_v1';
+const DATA_STORAGE_KEYS = [
+  'xomso_households',
+  'xomso_residents',
+  'xomso_changes',
+  'xomso_transactions',
+  'xomso_announcements',
+  'xomso_config',
+  'xomso_citizen_accounts',
+  'xomso_current_citizen'
+];
+
+if (!localStorage.getItem(EMPTY_DATA_MIGRATION_KEY)) {
+  DATA_STORAGE_KEYS.forEach(key => localStorage.removeItem(key));
+  localStorage.setItem(EMPTY_DATA_MIGRATION_KEY, 'true');
+}
+
+export default function App({ mode = 'public' }: AppProps) {
+  const isLeaderRoute = mode === 'leader';
+  const roleStorageKey = isLeaderRoute ? 'xomso_leader_role' : 'xomso_citizen_role';
+
   // Navigation & Search State
   const [activeTab, setActiveTab] = useState<NavTab>('home');
   const [searchQuery, setSearchQuery] = useState('');
@@ -584,14 +605,14 @@ export default function App() {
     reader.readAsText(file);
   };
 
-  // Reset to initial sample data (ADMIN only)
+  // Clear all application data (ADMIN only)
   const handleResetData = () => {
     if (!requireAdmin()) return;
     setConfirmDialog({
       isOpen: true,
-      title: 'Đặt lại toàn bộ dữ liệu về ban đầu',
-      message: 'Thao tác này sẽ xóa tất cả các thay đổi và khôi phục lại tập dữ liệu mẫu nguyên bản của Xóm 3 (bao gồm cả tài khoản hộ dân mẫu). Bạn có muốn tiếp tục?',
-      confirmLabel: 'Khôi phục số liệu gốc',
+      title: 'Xóa toàn bộ dữ liệu',
+      message: 'Thao tác này sẽ xóa toàn bộ hộ dân, nhân khẩu, biến động, thông báo, giao dịch và tài khoản hộ dân. Bạn có muốn tiếp tục?',
+      confirmLabel: 'Xóa toàn bộ',
       isDestructive: true,
       onConfirm: () => {
         setHouseholds(INITIAL_HOUSEHOLDS);
@@ -599,10 +620,9 @@ export default function App() {
         setChanges(INITIAL_CHANGES);
         setTransactions(INITIAL_TRANSACTIONS);
         setAnnouncements(INITIAL_ANNOUNCEMENTS);
-        setVillageConfig(INITIAL_VILLAGE_CONFIG);
         setCitizenAccounts(INITIAL_CITIZEN_ACCOUNTS);
         setConfirmDialog(c => ({ ...c, isOpen: false }));
-        showToast('Đã khôi phục toàn bộ số liệu về ban đầu.');
+        showToast('Đã xóa toàn bộ dữ liệu.');
       }
     });
   };

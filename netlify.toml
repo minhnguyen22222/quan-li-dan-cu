@@ -1,0 +1,23 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/"
+  to = "/public/"
+  status = 200
+
+[[redirects]]
+  from = "/leader"
+  to = "/leader/"
+  status = 301
+
+[[redirects]]
+  from = "/leader/*"
+  to = "/leader/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/public/*"
+  to = "/public/index.html"
+  status = 200
