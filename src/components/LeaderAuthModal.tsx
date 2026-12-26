@@ -7,7 +7,7 @@ interface LeaderAuthModalProps {
   villageConfig: VillageConfig;
   citizenAccounts?: CitizenAccount[];
   authMode?: 'leader' | 'citizen';
-  onSuccess: () => void;
+  onSuccess: (leaderPin: string) => void;
   onCitizenSuccess?: (account: CitizenAccount) => void;
   onClose: () => void;
 }

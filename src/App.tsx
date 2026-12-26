@@ -20,6 +20,7 @@ import {
   INITIAL_CITIZEN_ACCOUNTS
 } from './data/initialData.ts';
 import { calculateDemographicStats, calculateFinanceSummary } from './utils/logic.ts';
+import { fetchSharedData, saveSharedData } from './utils/sharedData.ts';
 
 // Components
 import { Navbar } from './components/Navbar.tsx';
@@ -88,6 +89,8 @@ export default function App({ mode = 'public' }: AppProps) {
     }
   });
   const [isLeaderAuthModalOpen, setIsLeaderAuthModalOpen] = useState(isLeaderRoute);
+  const [leaderPin, setLeaderPin] = useState('');
+  const [isSharedDataLoaded, setIsSharedDataLoaded] = useState(false);
   const [isCitizenAccountModalOpen, setIsCitizenAccountModalOpen] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
     return localStorage.getItem('xomso_dark_mode') === 'true';
@@ -196,6 +199,72 @@ export default function App({ mode = 'public' }: AppProps) {
   useEffect(() => {
     localStorage.setItem('xomso_citizen_accounts', JSON.stringify(citizenAccounts));
   }, [citizenAccounts]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadSharedData = async () => {
+      try {
+        const data = await fetchSharedData();
+        if (cancelled || !data) {
+          if (!cancelled) setIsSharedDataLoaded(true);
+          return;
+        }
+
+        setHouseholds(data.households);
+        setResidents(data.residents);
+        setChanges(data.changes);
+        setTransactions(data.transactions);
+        setAnnouncements(data.announcements);
+        setVillageConfig(data.villageConfig);
+        setCitizenAccounts(data.citizenAccounts);
+        setIsSharedDataLoaded(true);
+      } catch (error) {
+        console.error('Không thể tải dữ liệu chung:', error);
+        if (!cancelled) setIsSharedDataLoaded(true);
+      }
+    };
+
+    void loadSharedData();
+    const interval = isLeaderRoute ? null : window.setInterval(loadSharedData, 5000);
+
+    return () => {
+      cancelled = true;
+      if (interval !== null) window.clearInterval(interval);
+    };
+  }, [isLeaderRoute]);
+
+  useEffect(() => {
+    if (!isLeaderRoute || !isSharedDataLoaded || !leaderPin) return;
+
+    const timeout = window.setTimeout(() => {
+      void saveSharedData({
+        households,
+        residents,
+        changes,
+        transactions,
+        announcements,
+        villageConfig,
+        citizenAccounts
+      }, leaderPin).catch(error => {
+        console.error('Không thể lưu dữ liệu chung:', error);
+        showToast('Không thể đồng bộ dữ liệu lên máy chủ.', 'error');
+      });
+    }, 500);
+
+    return () => window.clearTimeout(timeout);
+  }, [
+    isLeaderRoute,
+    isSharedDataLoaded,
+    leaderPin,
+    households,
+    residents,
+    changes,
+    transactions,
+    announcements,
+    villageConfig,
+    citizenAccounts
+  ]);
 
   useEffect(() => {
     localStorage.setItem(roleStorageKey, userRole);
@@ -914,7 +983,8 @@ export default function App({ mode = 'public' }: AppProps) {
         villageConfig={villageConfig}
         citizenAccounts={citizenAccounts}
         authMode={isLeaderRoute ? 'leader' : 'citizen'}
-        onSuccess={() => {
+        onSuccess={(pin) => {
+          setLeaderPin(pin);
           setCurrentCitizen(null);
           setUserRole('ADMIN');
           showToast(`Đăng nhập thành công với quyền Trưởng xóm ${villageConfig.leaderName}.`);

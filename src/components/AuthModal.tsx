@@ -21,7 +21,7 @@ interface AuthModalProps {
   villageConfig: VillageConfig;
   citizenAccounts: CitizenAccount[];
   authMode: 'leader' | 'citizen';
-  onLeaderSuccess: () => void;
+  onLeaderSuccess: (leaderPin: string) => void;
   onCitizenSuccess: (account: CitizenAccount) => void;
   onClose: () => void;
 }
@@ -63,7 +63,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     }
 
     setError(null);
-    onLeaderSuccess();
+    onLeaderSuccess(leaderPin);
     onClose();
   };
 

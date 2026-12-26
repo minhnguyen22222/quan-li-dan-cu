@@ -44,6 +44,26 @@ Tạo hai Vercel Project từ cùng repository:
 Sau khi thay đổi cấu hình, vào **Deployments → Redeploy** và bật
 **Redeploy without build cache** để Vercel dùng build mới.
 
+## Đồng bộ dữ liệu hai domain
+
+Trang Leader là máy chủ dữ liệu. Tạo database Vercel Postgres/Neon trong
+project Leader rồi kết nối database với project đó.
+
+Trong project Leader, thêm biến môi trường:
+
+```text
+LEADER_PIN=2102
+```
+
+Trong project Người xem, thêm biến môi trường:
+
+```text
+VITE_DATA_API_URL=https://xom-so-leader.vercel.app
+```
+
+Sau đó redeploy cả hai project. Người xem chỉ tải dữ liệu, còn Leader ghi dữ liệu
+sau khi đăng nhập bằng mã PIN.
+
 Có thể đổi tên project để nhận địa chỉ riêng mong muốn hoặc gắn tên miền tùy chỉnh như:
 
 - `xem.ten-mien.vn`
