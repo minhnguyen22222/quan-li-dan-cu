@@ -44,6 +44,9 @@ Tạo hai Vercel Project từ cùng repository:
    - Output Directory: `dist/leader`
    - Vercel sẽ cấp địa chỉ dạng `ten-project-leader.vercel.app`
 
+Sau khi thay đổi cấu hình, vào **Deployments → Redeploy** và bật
+**Redeploy without build cache** để Vercel dùng build mới.
+
 Có thể đổi tên project để nhận địa chỉ riêng mong muốn hoặc gắn tên miền tùy chỉnh như:
 
 - `xem.ten-mien.vn`
